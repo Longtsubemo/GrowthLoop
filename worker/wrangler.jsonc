@@ -15,7 +15,7 @@
       "binding": "DB",
       "database_name": "growthloop",
       // Replace with the id printed by `npx wrangler d1 create growthloop` before deploying.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "1c09efa1-374f-4fa5-bbf4-1f6e53ab2ca4",
       "migrations_dir": "migrations"
     }
   ],
