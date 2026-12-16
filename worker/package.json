@@ -1,0 +1,25 @@
+{
+  "name": "growthloop-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:frontend": "cd ../frontend && npm ci && npm run build -- --mode cloudflare",
+    "db:migrate:local": "wrangler d1 migrations apply growthloop --local",
+    "db:migrate:remote": "wrangler d1 migrations apply growthloop --remote",
+    "db:seed:local": "wrangler d1 execute growthloop --local --file src/seed.sql",
+    "db:seed:remote": "wrangler d1 execute growthloop --remote --file src/seed.sql",
+    "dev": "wrangler dev",
+    "deploy": "npm run build:frontend && wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.174.0"
+  }
+}
