@@ -202,6 +202,8 @@ export function toApiError(error: unknown): ApiErrorInfo {
           Array.isArray(item.loc)
         ) {
           const [scope, field] = item.loc
+          // The only path parameter is the experiment id: a malformed one can't match anything.
+          if (scope === 'path') return { message: 'Experiment not found.', fieldErrors: {} }
           if (scope === 'body' && typeof field === 'string') {
             fieldErrors[field] = String(item.msg)
           }

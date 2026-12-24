@@ -101,7 +101,7 @@ function App() {
       route={route}
       title={PAGE_TITLES[route.name]}
       actions={showNewButton ? <NewExperimentButton /> : undefined}
-      onLogout={handleLogout}
+      onLogout={import.meta.env.VITE_DEMO ? undefined : handleLogout}
     >
       {renderPage(route)}
     </AppLayout>

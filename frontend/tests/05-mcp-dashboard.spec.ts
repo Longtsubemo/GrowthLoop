@@ -126,6 +126,9 @@ test.describe.serial('MCP and dashboard share the same experiments', () => {
     await expect(page.getByRole('alert')).toBeVisible()
     await expect(page.getByText("Couldn't load experiment")).toBeVisible()
     await expect(page.getByText(/not found/i)).toBeVisible()
+
+    await page.goto('/#/experiments/not-an-id')
+    await expect(page.getByText('Experiment not found.')).toBeVisible()
   })
 
   test('deleting an externally removed experiment shows a controlled error', async ({
