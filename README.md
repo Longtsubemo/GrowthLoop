@@ -1,5 +1,7 @@
 # GrowthLoop
 
+**[Open the live demo](https://growthloop.longtsu.workers.dev)**: no sign-in needed, and the data resets nightly.
+
 GrowthLoop is a growth-experiment management application for startup founders
 and growth teams. Experiments are created and updated by Claude through the
 [Model Context Protocol](https://modelcontextprotocol.io) (MCP), and humans
