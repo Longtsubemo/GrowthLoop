@@ -1,0 +1,25 @@
+{
+  "name": "growthloop",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // The dashboard (../frontend, built with `npm run build:frontend`) is served as static assets.
+  // Only API, MCP and health routes run the Worker.
+  "assets": {
+    "directory": "../frontend/dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/mcp", "/health", "/health/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "growthloop",
+      // Replace with the id printed by `npx wrangler d1 create growthloop` before deploying.
+      "database_id": "1c09efa1-374f-4fa5-bbf4-1f6e53ab2ca4",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ratelimits": [{ "name": "WRITE_LIMITER", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }],
+  // Reset the public demo to its seed data every night (00:00 UTC).
+  "triggers": { "crons": ["0 0 * * *"] }
+}

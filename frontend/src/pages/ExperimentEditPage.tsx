@@ -12,7 +12,7 @@ export function ExperimentEditPage({ id }: { id: string }) {
   const { status, data, message, reload } = useAsyncData(() => getExperiment(id), [id])
 
   if (status === 'loading') return <Spinner label="Loading experiment…" />
-  if (status === 'error') return <ErrorState message={message} onRetry={reload} />
+  if (status === 'error') return <ErrorState message={message} onRetry={reload} backToExperiments />
 
   const handleSubmit = async (payload: ExperimentSubmitPayload) => {
     const updated = await updateExperiment(id, payload)

@@ -7,7 +7,8 @@ interface AppLayoutProps {
   route: Route
   title: string
   actions?: ReactNode
-  onLogout: () => void
+  /** Omitted in the public demo, which has no accounts. */
+  onLogout?: () => void
   children: ReactNode
 }
 
@@ -95,13 +96,15 @@ export function AppLayout({ route, title, actions, onLogout, children }: AppLayo
             </h1>
             <div className="ml-auto flex items-center gap-2">
               {actions}
-              <button
-                className="rounded-md px-2 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                onClick={onLogout}
-                type="button"
-              >
-                Sign out
-              </button>
+              {onLogout && (
+                <button
+                  className="rounded-md px-2 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  onClick={onLogout}
+                  type="button"
+                >
+                  Sign out
+                </button>
+              )}
             </div>
           </div>
           <nav

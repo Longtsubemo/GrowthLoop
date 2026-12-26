@@ -68,9 +68,15 @@ interface ErrorStateProps {
   title?: string
   message: string
   onRetry?: () => void
+  backToExperiments?: boolean
 }
 
-export function ErrorState({ title = 'Something went wrong', message, onRetry }: ErrorStateProps) {
+export function ErrorState({
+  title = 'Something went wrong',
+  message,
+  onRetry,
+  backToExperiments,
+}: ErrorStateProps) {
   return (
     <div
       role="alert"
@@ -90,6 +96,11 @@ export function ErrorState({ title = 'Something went wrong', message, onRetry }:
           <RefreshIcon className="size-4" />
           Try again
         </button>
+      )}
+      {backToExperiments && (
+        <a href="#/experiments" className="text-sm text-slate-500 hover:text-indigo-600">
+          Back to experiments
+        </a>
       )}
     </div>
   )

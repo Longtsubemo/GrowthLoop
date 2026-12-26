@@ -11,7 +11,7 @@ export function ExperimentCreatePage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <p className="text-sm text-slate-500">
-        Describe the experiment below. It is saved to PostgreSQL immediately and
+        Describe the experiment below. It is saved immediately and
         is visible to Claude through MCP as soon as it exists.
       </p>
       <ExperimentForm
