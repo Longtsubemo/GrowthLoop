@@ -84,6 +84,7 @@ export function ExperimentDetailPage({ id }: { id: string }) {
         title="Couldn't load experiment"
         message={state.message}
         onRetry={() => setNonce((previous) => previous + 1)}
+        backToExperiments
       />
     )
   }
